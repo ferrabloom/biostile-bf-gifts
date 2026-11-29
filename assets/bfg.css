@@ -179,3 +179,7 @@ body.woocommerce-checkout .wfacp_order_summary_container .cart_item:has(span.bfg
 .bfgb-page .bfgb{margin:0 0 20px;max-width:640px}
 .bfgb-mini .bfgb{margin:4px 16px 14px}
 .bfgb-mini:empty{display:none}
+.bfgb-top .bfgb-cd{margin-left:auto;display:inline-flex;align-items:center;gap:5px;font-size:11px;color:#cfe0d6;white-space:nowrap}
+.bfgb-cd em{display:inline-flex;gap:3px;font-style:normal}
+.bfgb-cd i{background:#92C83E;color:#0c0e0d;border-radius:4px;padding:1px 4px;font-size:11px;font-weight:800;font-style:normal;font-variant-numeric:tabular-nums;line-height:1.4}
+@media (max-width:360px){.bfgb-top b{letter-spacing:.4px}.bfgb-cd i{padding:1px 3px}}

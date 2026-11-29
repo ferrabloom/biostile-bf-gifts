@@ -86,6 +86,7 @@ function bfg_strings_sl() {
 		'unpick'     => 'Odstrani darilo',
 		'back'       => '‹ Nazaj',
 		'block_tag'  => 'Brezplačna darila',
+		'countdown'  => 'Še',
 		'block_btn'  => 'Izberi brezplačno darilo (%1$s/%2$s) »',
 		'block_done' => 'Izbrana darila (%1$s/%2$s) – zamenjaj »',
 		'block_view' => 'Oglej si darila »',

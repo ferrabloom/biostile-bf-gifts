@@ -190,6 +190,23 @@
 			}, 800);
 		}
 	});
+	// Števec v glavi bloka (blok se osvežuje s fragmenti, zato vsako sekundo poiščemo vse števce).
+	function pad(n) { return (n < 10 ? '0' : '') + n; }
+	function tickCountdown() {
+		var now = Date.now();
+		$('.bfgb-cd').each(function () {
+			var left = Math.floor((parseInt(this.getAttribute('data-end'), 10) - now) / 1000);
+			if (!(left > 0)) { $(this).remove(); return; }
+			var u = this.getElementsByTagName('i');
+			if (u.length < 3) return;
+			u[0].textContent = pad(Math.floor(left / 3600)) + 'h';
+			u[1].textContent = pad(Math.floor(left % 3600 / 60)) + 'm';
+			u[2].textContent = pad(left % 60) + 's';
+		});
+	}
+	tickCountdown(); setInterval(tickCountdown, 1000);
+	$(document.body).on('wc_fragments_refreshed wc_fragments_loaded added_to_cart fkcart_cart_updated', tickCountdown);
+
 	// Ročni odpiralnik: .bfg-open-popup (blok v košarici, top bar, banner).
 	$(document).on('click', '.bfg-open-popup', function (e) { e.preventDefault(); load(true, $(this).data('bfg-ev') || 'open'); });
 	window.bfgOpen = function () { return load(true); };

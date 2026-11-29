@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Biostile Gifts
  * Description: Free gifts of choice (1 / 2 / 3 gifts by spend tier) – gift box in the FunnelKit side cart and a pop-up. Settings: Biostile Gifts menu.
- * Version: 1.2.6
+ * Version: 1.3.0
  * Author: Biostile
  * Requires Plugins: woocommerce
  * Text Domain: biostile-gifts
@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'BFG_VERSION', '1.2.6' );
+define( 'BFG_VERSION', '1.3.0' );
 define( 'BFG_FILE', __FILE__ );
 define( 'BFG_URL', plugin_dir_url( __FILE__ ) );
 define( 'BFG_REPO', 'https://github.com/ferrabloom/biostile-bf-gifts/' );
@@ -637,9 +637,27 @@ function bfg_render_cart_block( $mode = 'cart' ) {
 	}
 	$clover .= '</g></svg>';
 	$allowed_html = array( 'strong' => array(), 'span' => array(), 'b' => array(), 'em' => array() );
+	// Števec do konca akcije (samo pri »Scheduled«, ne pri »Always on«).
+	$end_ms = 0;
+	if ( empty( $c['always_on'] ) && ! empty( $c['end'] ) ) {
+		try {
+			$end_dt = new DateTime( $c['end'], new DateTimeZone( $c['timezone'] ) );
+			if ( $end_dt->getTimestamp() > time() ) {
+				$end_ms = $end_dt->getTimestamp() * 1000;
+			}
+		} catch ( Exception $e ) {
+			$end_ms = 0;
+		}
+	}
 	?>
 	<div class="bfgb" data-allowed="<?php echo (int) $n; ?>" data-selected="<?php echo (int) count( $sel ); ?>">
-		<div class="bfgb-top"><?php echo $clover; // phpcs:ignore ?><b><?php echo esc_html( $S['event'] ); ?></b><span><?php echo esc_html( $S['block_tag'] ); ?></span></div>
+		<div class="bfgb-top"><?php echo $clover; // phpcs:ignore ?><b><?php echo esc_html( $S['event'] ); ?></b>
+			<?php if ( $end_ms ) : ?>
+				<span class="bfgb-cd" data-end="<?php echo esc_attr( $end_ms ); ?>"><?php echo esc_html( $S['countdown'] ?? '' ); ?> <em><i data-u="h">--h</i><i data-u="m">--m</i><i data-u="s">--s</i></em></span>
+			<?php else : ?>
+				<span><?php echo esc_html( $S['block_tag'] ); ?></span>
+			<?php endif; ?>
+		</div>
 		<div class="bfgb-body">
 			<div class="bfgb-msg"><?php echo wp_kses( $msg, $allowed_html ); ?></div>
 			<div class="bfgb-prog"><i style="width:<?php echo esc_attr( round( min( 100, $max > 0 ? $total / $max * 100 : 0 ), 1 ) ); ?>%"></i></div>
